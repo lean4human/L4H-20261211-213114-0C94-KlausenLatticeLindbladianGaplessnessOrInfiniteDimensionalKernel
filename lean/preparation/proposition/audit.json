@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain contains every square-summable matrix, including off-diagonal units and the zero matrix. It imposes neither a trace-class nor a density-matrix constraint.",
+      "clause": "hilbert-schmidt-domain",
+      "conclusion": "The same unitary identification transports bounded operators, their complex spectra, and the complex vector-space dimension of their kernels.",
+      "definitions": "The matrix-unit coordinates of a complex Hilbert–Schmidt operator form a square-summable array on pairs of integers. The exponent two in the Lean space expresses exactly this norm.",
+      "dependencies": "Section One gives the domain on page two and Section Three, subsection One gives matrix-unit vectorization and its isometric property on page four.",
+      "hypotheses": "The source fixes the single-particle Hilbert space on the integer line. Matrix vectorization carries its Hilbert–Schmidt operator domain to the space fixed at the start of the target.",
+      "nonvacuity": "Individual matrix units are Hilbert–Schmidt operators and give the standard orthonormal coordinate basis on integer pairs.",
+      "quantifiers": "The state space is fixed before quantifying over model parameters, and the equality defining the action ranges over every state and every ordered pair of integer indices.",
+      "scope_and_credit": "Klausen supplies the infinite-lattice domain and its vectorization. The Lean coordinate realization preserves the domain of his theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative coupling are excluded by the strict positivity hypothesis. The Hamiltonian may vanish. A zero jump matrix remains eligible under the finite-range condition.",
+      "clause": "hamiltonian-and-coupling",
+      "conclusion": "These conditions specify the input class for the alternative, including those choices whose bounded generator subsequently satisfies the spectral premise.",
+      "definitions": "The matrix h contains the Hamiltonian entries. The equality with the complex conjugate of the swapped entry expresses self-adjointness. The real number g is the coupling.",
+      "dependencies": "Page two, Section One, subsection One specifies the Hamiltonian and coupling. Section One, subsection Two supplies support and covariance for the bounded realization.",
+      "hypotheses": "The paper requires bounded self-adjoint Hamiltonian, bounded jumps and positive real coupling. In the coordinate presentation their boundedness follows from banded translation invariance and from the finite support of each jump.",
+      "nonvacuity": "A zero Hamiltonian, positive coupling and translated lattice-site projections meet these conditions and give a bounded nonzero example.",
+      "quantifiers": "The radius, real coupling, Hamiltonian matrix and whole jump family are chosen universally. Hermitian symmetry holds for every pair of integer lattice indices.",
+      "scope_and_credit": "The input conventions follow Klausen. Dropping the assumption of rank one in Theorem Four dot Three leaves the specified coupling and Hamiltonian conditions in place.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since the translation is invertible on the integer line the unit identities express translation by negative and positive integers alike.",
+      "clause": "unit-translation",
+      "conclusion": "The two matrix equalities express precisely the translation assumptions of the operator model and support its simultaneous translation covariance.",
+      "definitions": "The unit shift sends the basis vector at a site to the vector one site higher. Its conjugation on matrix coefficients shifts both matrix indices, and also shifts the jump label for the jump family.",
+      "dependencies": "Section One, subsection Two gives the shift in Equation Three and its invariance assumptions. Section Three, subsection Two describes the joint translation of matrix indices.",
+      "hypotheses": "The target imposes invariance of the Hamiltonian and covariance of the jump family under the same unit shift used by the paper.",
+      "nonvacuity": "Lattice-site projections translated to all sites satisfy the jump identity, and a zero Hamiltonian satisfies the other identity.",
+      "quantifiers": "The Hamiltonian equality holds for all ordered pairs. The jump equality holds for every jump index and every ordered pair of matrix indices.",
+      "scope_and_credit": "Both translation identities preserve Klausen’s model. The only hypothesis removed from the rank-one alternative is the specified jump rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index at distance equal to the radius is inside the support. At radius zero only diagonal Hamiltonian entries and the single site of each jump can contribute.",
+      "clause": "finite-support",
+      "conclusion": "This support condition bounds the jump rank by the size of the finite site interval while allowing every rank compatible with locality. It makes the coordinate sums for each matrix entry finite.",
+      "definitions": "Hamiltonian entries vanish beyond the main band. Jump entries vanish whenever either matrix index is farther than the common radius from its jump site.",
+      "dependencies": "The Hamiltonian interpretation is fixed by the paper’s Laurent form and explicit Equation Twenty-Two. The bounded generator is covered by Proposition One dot One and Appendix A.",
+      "hypotheses": "The jump support agrees with the finite-range display on page two. Its Hamiltonian part is read as bandedness, as used by the Laurent expansion on page five and the nearest-neighbour Hamiltonian in Equation Twenty-Two on page eight.",
+      "nonvacuity": "The banded reading admits the paper’s nearest-neighbour Hamiltonian with a sufficiently large radius and the localized dephasing jumps.",
+      "quantifiers": "One common natural-number radius applies to every Hamiltonian entry and every jump entry across all integer triples. Quantifying over every such radius covers models admitting any finite radius.",
+      "scope_and_credit": "The printed finite-range display attaches the jump label to the Hamiltonian condition too. The manuscript follows the model used by Klausen and records the banded interpretation in the corresponding citation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite support makes each coordinate sum finite, including the outer sum over jump sites. Zero entries contribute zero, and no condition of self-adjointness is imposed on the jumps.",
+      "clause": "bounded-generator",
+      "conclusion": "The action determines a unique bounded generator once the entries are fixed. The universal implication for a matching bounded endomorphism therefore tests the generator in the paper’s model.",
+      "definitions": "The two Hamiltonian sums form the commutator with coefficient minus the imaginary unit. The gain term uses the adjoint on the right, and each loss term uses the product of the adjoint with its jump operator.",
+      "dependencies": "Sections One and Three supply the generator and matrix action in Equations One, Nine and Ten. Appendix A, subsection Two confirms the order of adjoints in the gain term and boundedness.",
+      "hypotheses": "All three dissipative pieces carry the same positive real coupling. Their coefficients agree with the Lindblad action under matrix vectorization.",
+      "nonvacuity": "Proposition One dot One supplies existence on the model space. A matching operator is fixed on the whole space by agreement of all coordinates on each input.",
+      "quantifiers": "For each allowed choice of Hamiltonian and jump matrices the target ranges over bounded complex-linear realizations and requires the action identity on every vector and all matrix indices.",
+      "scope_and_credit": "Klausen supplies the operator convention. The Trureturing result separately establishes bounded realization and zero in the spectrum for the coordinate model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise allows zero in the spectrum with trivial kernel. The alternative is required for all realizations satisfying the premise, including those with isolated zero.",
+      "clause": "spectral-zero-hypothesis",
+      "conclusion": "The implication runs from spectral membership and the model hypotheses to the two-branch conclusion. Spectral membership alone is the separate claim in the preceding bullet.",
+      "definitions": "The spectrum is taken in the complex algebra of bounded endomorphisms of the state space. Membership of zero means that the generator lacks a bounded inverse.",
+      "dependencies": "The spectral premise is in Theorem Four dot Three and the preceding bullet on page fourteen asks an independent question about it.",
+      "hypotheses": "Theorem Four dot Three expressly assumes spectral membership of zero. The fifth bullet concerns removing the rank restriction and leaves this assumption in place.",
+      "nonvacuity": "The zero generator supplies a simple example satisfying the premise. The fixed Trureturing theorem supplies membership for the finite-range translation-invariant model more generally.",
+      "quantifiers": "After the model and its bounded realization are fixed, membership of zero in its complex spectrum is an implication premise for that realization.",
+      "scope_and_credit": "Klausen posed both questions. Trureturing’s result about membership belongs to the preceding question and is background to the present alternative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disk boundary point does not witness that radius. The central spectral point itself never witnesses a radius. A singleton spectrum makes this branch false.",
+      "clause": "gaplessness-at-zero",
+      "conclusion": "The target asks for nonzero spectral values arbitrarily close to zero as the first branch of the alternative.",
+      "definitions": "The complex norm is the modulus of a spectral value and encodes the open disk centered at zero in the definition of the gap.",
+      "dependencies": "The definition immediately above Lemma Four dot One on page six is the disk definition used in Theorem Four dot Three.",
+      "hypotheses": "The equivalence between non-isolation and the quantified disk condition uses spectral membership of zero, retained in the frozen target.",
+      "nonvacuity": "The two branches distinguish behavior at zero. The source gives concrete gapless examples in Section Five and an isolated zero with many kernel vectors in Example Six dot Two.",
+      "quantifiers": "For each strictly positive real radius a complex spectral witness may depend on that radius and must be different from zero.",
+      "scope_and_credit": "This is Klausen’s isolation criterion in Section Four, subsection One. The real-part gap discussed in Appendix A, subsection Three has a different purpose.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-dimensional or finite nonzero kernel makes this branch false. An isolated zero can satisfy the full alternative through the infinite-dimensional kernel branch.",
+      "clause": "infinite-complex-kernel",
+      "conclusion": "These are the two branches of Theorem Four dot Three in the original order and direction. The statement permits both branches to hold.",
+      "definitions": "The kernel is the complex linear subspace of Hilbert–Schmidt vectors mapped to zero by the bounded generator. The negated finite-dimensional predicate expresses infinite dimension.",
+      "dependencies": "The theorem states the kernel alternative on page six, and the end of the author’s rank-one proof on page seven uses arbitrarily many orthogonal kernel vectors.",
+      "hypotheses": "The kernel alternative uses precisely the same bounded realization and spectral premise as the gaplessness branch.",
+      "nonvacuity": "In Example Six dot Two the unperturbed dephasing generator kills all diagonal matrix units. Their infinitely many independent vectors illustrate this branch.",
+      "quantifiers": "For each model satisfying the preceding premises the target asserts an inclusive disjunction with the second branch asserting infinite dimension of its own kernel.",
+      "scope_and_credit": "Klausen proved the rank-one alternative and posed the extension. The paper’s general finite-rank fiber decomposition and the team’s spectral-zero theorem are background to the extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5032b94d9948836c4e5bbf3efcc0e91ef99a023b3cc3fb206bbba90312b9a09e",
+  "repository": "lean4human/L4H-20261211-213114-0C94-KlausenLatticeLindbladianGaplessnessOrInfiniteDimensionalKernel",
+  "reviewer_operation": "site-review-ImsxFk9m4VXegYLGGIdx5qvWs-yBJarQBvMAh8FzLiI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed original question on page fourteen asks to remove rank one in Section Four and the exact subquestion reviewed here is the extension of Theorem Four dot Three on page six. The statements and assumptions cover the full retained model, unit shift, local support, generator formula, spectral premise and both branches. Square-summable matrix coordinates preserve the bounded operator, its complex spectrum and its complex kernel. The Hamiltonian support uses the banded interpretation confirmed by the Laurent form and Equation Twenty-Two. The distinct preceding question and the other Section Four extensions do not supply additional clauses for this subquestion.",
+  "source_digest": "d010398e54bf1f62c72221eee0505c916ed775896c8fa399f1f45ae8cd9c948f",
+  "target_id": "proposition"
+}
