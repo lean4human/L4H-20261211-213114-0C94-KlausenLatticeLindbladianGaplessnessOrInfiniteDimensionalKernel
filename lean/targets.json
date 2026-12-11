@@ -24,6 +24,30 @@
           "value": "本题考察无限体积单粒子模型中，当跳跃算子的秩任意时，零点无谱隙或核为无限维的析取结论是否依然成立。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero support radius is allowed, as are zero jumps and higher ranks supported by a larger radius. Boundary entries at exactly the support radius may be nonzero. The spectral condition uses strictly positive radii and strictly interior nonzero spectral values.",
+        "correspondence": {
+          "conclusion": "The requested extension is the inclusive alternative that every open disk of positive radius centered at zero contains a nonzero point of the complex spectrum or that the complex linear kernel is infinite-dimensional.",
+          "correspondence": "The frozen matrix coefficients identify the Hilbert–Schmidt model with square-summable functions on pairs of integers. Their Hermitian symmetry, support, translation identities, and bounded operator action give the stated realization. Spectral membership and kernel dimension are invariant under this identification.",
+          "definitions": "Section One supplies the Hilbert–Schmidt model and unit shift. Section Three, subsection One identifies operators with square-summable matrix entries. Section Four, subsection One defines a gap by isolation in the complex spectrum.",
+          "hypotheses": "The quantifiers retain single-particle dynamics on the integer line, a positive real coupling, a bounded self-adjoint Hamiltonian, finite range, simultaneous translation invariance, and spectral membership of zero. The jump ranks are unrestricted within the common support condition.",
+          "reviewer": "site-review-ImsxFk9m4VXegYLGGIdx5qvWs-yBJarQBvMAh8FzLiI",
+          "scope": "This target addresses the rank-removal question for Theorem Four dot Three. The preceding bullet asks for spectral membership of zero and has its own record. The finite-volume gap question and the approximate-point-spectrum extension have distinct conclusions.",
+          "source_statement": "The fifth bullet of Section Six, subsection Two on page fourteen of Klausen’s third arXiv version asks whether the rank-one assumption can be removed from the theorems in Section Four. Theorem Four dot Three on page six gives the specific alternative frozen here."
+        },
+        "dependencies": "The source comparison uses the matrix-unit vectorization, finite-range boundedness in Proposition One dot One and Appendix A, and the definition of the gap and rank-one theorem on page six. The Lean statement imports Mathlib and contains no reference to an upstream proof of the alternative.",
+        "domains": "Indices and translations range over the integer line. Radius is natural, coupling and disk radii are real, matrix entries and spectral values are complex, and the operator is a bounded endomorphism of the complex Hilbert–Schmidt space.",
+        "evidence": {
+          "audit_sha256": "7ed1edc5d30d4babeb5fe9d1c26bdfefa8594192a75a4a88678db2a8efddbaf3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5032b94d9948836c4e5bbf3efcc0e91ef99a023b3cc3fb206bbba90312b9a09e"
+        },
+        "nonvacuity": "The coordinate operator exists for finite support and translation invariant data and is determined by its matrix entries. For example, a zero Hamiltonian with jumps given by lattice-site projections and positive coupling fixes the Hilbert–Schmidt diagonal subspace, so zero is a spectral value.",
+        "preparer": "site-publication-0a6e2c84228861fe408a51761510c7cda1135b31",
+        "reviewer": "site-review-ImsxFk9m4VXegYLGGIdx5qvWs-yBJarQBvMAh8FzLiI",
+        "source_sha256": "d010398e54bf1f62c72221eee0505c916ed775896c8fa399f1f45ae8cd9c948f",
+        "target_digest": "e76e18ee905803c70646034319e8239b367acca70cadb71ed167c3bea231df19"
+      },
       "source": {
         "authors": [
           "Frederik Ravn Klausen"
@@ -34,7 +58,7 @@
         "revision": "0a6e2c84228861fe408a51761510c7cda1135b31",
         "sha256": "d010398e54bf1f62c72221eee0505c916ed775896c8fa399f1f45ae8cd9c948f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e76e18ee905803c70646034319e8239b367acca70cadb71ed167c3bea231df19"
     }
   }
