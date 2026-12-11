@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213114-0C94-KlausenLatticeLindbladianGaplessnessOrInfiniteDimensionalKernel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal L$ be any finite-range, translation-invariant, single-particle lattice Lindblad generator on the complex Hilbert–Schmidt space $\\operatorname{HS}(\\ell^2(\\mathbb Z))$, with the model specified below. Assume $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$. Does the alternative in Klausen’s gaplessness theorem hold for arbitrary ranks of the jump operators? That is, must $\\mathcal L$ be gapless at zero or have an infinite-dimensional complex kernel?\n\nHere gaplessness at zero means that for every $\\varepsilon>0$ there is $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ with $0<|\\lambda|<\\varepsilon$.",
+          "title": "Klausen’s question on gaplessness or infinite-dimensional kernels for lattice Lindbladians",
+          "value": "The question tests whether the alternative between gaplessness at zero and an infinite-dimensional kernel persists for arbitrary jump ranks in the infinite-volume single-particle model."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal L$ 是复 Hilbert–Schmidt 空间 $\\operatorname{HS}(\\ell^2(\\mathbb Z))$ 上任意一个有限程、平移不变的单粒子格点 Lindblad 生成元，模型如下。假设 $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$。当跳跃算子的秩任意时，Klausen 无谱隙定理的析取结论是否仍成立？即 $\\mathcal L$ 是否必在零点无谱隙，或其核作为复向量空间是无限维的？\n\n这里，零点无谱隙是指对每个 $\\varepsilon>0$，都存在 $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ 满足 $0<|\\lambda|<\\varepsilon$。",
+          "title": "Klausen 关于格点 Lindblad 生成元无谱隙或核为无限维的问题",
+          "value": "本题考察无限体积单粒子模型中，当跳跃算子的秩任意时，零点无谱隙或核为无限维的析取结论是否依然成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik Ravn Klausen"
+        ],
+        "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet, applied to Theorem Four dot Three in Section Four, subsection One, page six.",
+        "path": "README.md",
+        "prior_credit": "Frederik Ravn Klausen proved the rank-one case in Theorem Four dot Three and asked about removing rank one in the fifth item of Further questions in the third arXiv version. The fixed Trureturing result proves bounded realization and spectral membership of zero for the finite-range translation-invariant model.",
+        "revision": "0a6e2c84228861fe408a51761510c7cda1135b31",
+        "sha256": "d010398e54bf1f62c72221eee0505c916ed775896c8fa399f1f45ae8cd9c948f"
+      },
+      "state": "preparing",
+      "target_digest": "e76e18ee905803c70646034319e8239b367acca70cadb71ed167c3bea231df19"
+    }
+  }
 }
