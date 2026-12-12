@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $\\mathcal H=\\ell^2(\\mathbb Z)$, with standard basis $(\\delta_x)_{x\\in\\mathbb Z}$",
+      "id": "hilbert-schmidt-domain",
+      "lean_fragment": "let E := lp (fun _ : ℤ × ℤ => ℂ) (2 : ENNReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any bounded self-adjoint $H$ on $\\mathcal H$, any real coupling $G>0$, and any family $(L_k)_{k\\in\\mathbb Z}$ of bounded jump operators on $\\mathcal H$",
+      "id": "hamiltonian-and-coupling",
+      "lean_fragment": "∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),\n    0 < g →\n    (∀ x y, h x y = star (h y x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define the unit shift by $(S\\psi)(x)=\\psi(x-1)$. Take any bounded self-adjoint $H$ on $\\mathcal H$, any real coupling $G>0$, and any family $(L_k)_{k\\in\\mathbb Z}$ of bounded jump operators on $\\mathcal H$ satisfying $SHS^*=H$ and $SL_kS^*=L_{k+1}$ for every $k\\in\\mathbb Z$.",
+      "id": "unit-translation",
+      "lean_fragment": "(∀ x y, h (x + 1) (y + 1) = h x y) →\n    (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite-range condition means that there is a common $r\\in\\mathbb N$ such that for all $x,y,k\\in\\mathbb Z$,\n\n$$\n\\langle\\delta_x,H\\delta_y\\rangle=0\\quad\\text{if }|x-y|>r,\\qquad\n\\langle\\delta_x,L_k\\delta_y\\rangle=0\\quad\\text{if }\\max\\{|x-k|,|y-k|\\}>r.\n$$",
+      "id": "finite-support",
+      "lean_fragment": "(∀ x y, (r : ℤ) < |x - y| → h x y = 0) →\n    (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator acts on $\\operatorname{HS}(\\mathcal H)$ by\n\n$$\n\\mathcal L(\\rho)=-i[H,\\rho]+G\\sum_{k\\in\\mathbb Z}\n\\left(L_k\\rho L_k^*-\\tfrac12\\bigl(L_k^*L_k\\rho+\\rho L_k^*L_k\\bigr)\\right).\n$$\n\nHere $[H,\\rho]=H\\rho-\\rho H$ and $*$ denotes the adjoint. These support and translation conditions give a bounded generator on that space.",
+      "id": "bounded-generator",
+      "lean_fragment": "let entry (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ)\n      (ρ : (ℤ × ℤ) → ℂ) (x y : ℤ) : ℂ :=\n    -Complex.I * ((∑' z : ℤ, h x z * ρ (z, y)) -\n      (∑' z : ℤ, ρ (x, z) * h z y)) +\n    (g : ℂ) * (∑' k : ℤ,\n      ((∑' u : ℤ, ∑' v : ℤ, ℓ k x u * ρ (u, v) * star (ℓ k y v)) -\n      (1 / 2 : ℂ) * (∑' z : ℤ,\n        (∑' w : ℤ, star (ℓ k w x) * ℓ k w z) * ρ (z, y)) -\n      (1 / 2 : ℂ) * (∑' z : ℤ,\n        ρ (x, z) * (∑' w : ℤ, star (ℓ k w z) * ℓ k w y))))\n  ∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),\n    0 < g →\n    (∀ x y, h x y = star (h y x)) →\n    (∀ x y, (r : ℤ) < |x - y| → h x y = 0) →\n    (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0) →\n    (∀ x y, h (x + 1) (y + 1) = h x y) →\n    (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y) →\n    ∀ (t : E →L[ℂ] E),\n      (∀ (ρ : E) (x y : ℤ), t ρ (x, y) = entry g h ℓ (fun p => ρ p) x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$.",
+      "id": "spectral-zero-hypothesis",
+      "lean_fragment": "(0 : ℂ) ∈ spectrum ℂ t →\n      (∀ ε : ℝ, 0 < ε → ∃ z : ℂ, z ∈ spectrum ℂ t ∧ z ≠ 0 ∧ ‖z‖ < ε) ∨\n      ¬FiniteDimensional ℂ (LinearMap.ker t.toLinearMap)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here gaplessness at zero means that for every $\\varepsilon>0$ there is $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ with $0<|\\lambda|<\\varepsilon$.",
+      "id": "gaplessness-at-zero",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ z : ℂ, z ∈ spectrum ℂ t ∧ z ≠ 0 ∧ ‖z‖ < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the alternative in Klausen’s gaplessness theorem hold for arbitrary ranks of the jump operators? That is, must $\\mathcal L$ be gapless at zero or have an infinite-dimensional complex kernel?",
+      "id": "infinite-complex-kernel",
+      "lean_fragment": "(∀ ε : ℝ, 0 < ε → ∃ z : ℂ, z ∈ spectrum ℂ t ∧ z ≠ 0 ∧ ‖z‖ < ε) ∨\n      ¬FiniteDimensional ℂ (LinearMap.ker t.toLinearMap)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47350e105c7916e9cd39e8ec8b90ad9e7136c485",
+  "reading": {
+    "en": {
+      "contribution": "This question isolates the extension of the gaplessness theorem to arbitrary jump ranks allowed by finite range. It retains spectral membership of zero and asks for gaplessness there or an infinite-dimensional complex kernel.",
+      "credit": "Frederik Ravn Klausen proved the alternative for rank one and asked about removing the rank restriction in the third arXiv version. The Trureturing project established bounded realization and spectral membership of zero for the finite-range translation-invariant matrix model.",
+      "motivation": "A spectral gap at zero distinguishes an isolated spectral point from one approached by nonzero spectral points. Klausen asked how far the rank-one result extends in the infinite lattice model.",
+      "statement": "Let $\\mathcal L$ be any finite-range, translation-invariant, single-particle lattice Lindblad generator on the complex Hilbert–Schmidt space $\\operatorname{HS}(\\ell^2(\\mathbb Z))$, with the model specified below. Assume $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$. Does the alternative in Klausen’s gaplessness theorem hold for arbitrary ranks of the jump operators? That is, must $\\mathcal L$ be gapless at zero or have an infinite-dimensional complex kernel?\n\nHere gaplessness at zero means that for every $\\varepsilon>0$ there is $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ with $0<|\\lambda|<\\varepsilon$.",
+      "title": "Klausen’s question on gaplessness or infinite-dimensional kernels for lattice Lindbladians"
+    },
+    "zh": {
+      "contribution": "本题单独表述有限程条件允许的任意跳跃秩下无谱隙定理的推广。保留零属于谱这一前提，询问零点无谱隙或复线性核无限维是否必然成立。",
+      "credit": "弗雷德里克·拉文·克劳森证明了秩一情形，并在第三版预印本中提出去掉秩一假设的问题。Trureturing 项目证明了有限程平移不变矩阵模型的有界实现及零属于复谱。",
+      "motivation": "零点处的谱隙区分了孤立的谱点与可由非零谱点逼近的零点。克劳森询问无限格点模型中的秩一结论可以推广到什么范围。",
+      "statement": "设 $\\mathcal L$ 是复 Hilbert–Schmidt 空间 $\\operatorname{HS}(\\ell^2(\\mathbb Z))$ 上任意一个有限程、平移不变的单粒子格点 Lindblad 生成元，模型如下。假设 $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$。当跳跃算子的秩任意时，Klausen 无谱隙定理的析取结论是否仍成立？即 $\\mathcal L$ 是否必在零点无谱隙，或其核作为复向量空间是无限维的？\n\n这里，零点无谱隙是指对每个 $\\varepsilon>0$，都存在 $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ 满足 $0<|\\lambda|<\\varepsilon$。",
+      "title": "Klausen 关于格点 Lindblad 生成元无谱隙或核为无限维的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213114-0C94-KlausenLatticeLindbladianGaplessnessOrInfiniteDimensionalKernel",
+  "review_scope": {
+    "boundary_cases": "A zero support radius is allowed, as are zero jumps and higher ranks supported by a larger radius. Boundary entries at exactly the support radius may be nonzero. The spectral condition uses strictly positive radii and strictly interior nonzero spectral values.",
+    "correspondence": {
+      "conclusion": "The requested extension is the inclusive alternative that every open disk of positive radius centered at zero contains a nonzero point of the complex spectrum or that the complex linear kernel is infinite-dimensional.",
+      "correspondence": "Matrix units identify complex Hilbert–Schmidt operators with square-summable arrays. The replacement groups all three dissipative terms within the sum over jump sites. Each term uses the same positive coupling. This identification preserves the complex spectrum and kernel dimension.",
+      "definitions": "Section One supplies the Hilbert–Schmidt model and unit shift. Section Three, subsection One identifies operators with square-summable matrix entries. Section Four, subsection One defines a gap by isolation in the complex spectrum.",
+      "hypotheses": "The quantifiers retain single-particle dynamics on the integer line, a positive real coupling, a bounded self-adjoint Hamiltonian, finite range, simultaneous translation invariance, and spectral membership of zero. The jump ranks are unrestricted within the common support condition.",
+      "reviewer": "site-review-qEI3fn_IVq3_zwVM-uoWswllDdfy1RGEYSol7Pe8Aqk",
+      "scope": "This target addresses the rank-removal question for Theorem Four dot Three. The preceding bullet asks for spectral membership of zero and has its own record. The finite-volume gap question and the approximate-point-spectrum extension have distinct conclusions.",
+      "source_statement": "The fifth bullet of Section Six, subsection Two on page fourteen of Klausen’s third arXiv version asks whether the rank-one assumption can be removed from the theorems in Section Four. Theorem Four dot Three on page six gives the specific alternative frozen here."
+    },
+    "dependencies": "The source comparison uses matrix-unit vectorization, boundedness in Proposition One dot One and Appendix A, and the isolation criterion in Section Four, subsection One. The fixed Trureturing theorem establishes a bounded realization with zero in its complex spectrum. The frozen target imports Mathlib.",
+    "domains": "Indices and translations range over the integer line. Radius is natural, coupling and disk radii are real, matrix entries and spectral values are complex, and the operator is a bounded endomorphism of the complex Hilbert–Schmidt space.",
+    "nonvacuity": "The coordinate operator exists for finite support and translation invariant data and is determined by its matrix entries. For example, a zero Hamiltonian with jumps given by lattice-site projections and positive coupling fixes the Hilbert–Schmidt diagonal subspace, so zero is a spectral value.",
+    "preparer": "site-publication-47350e105c7916e9cd39e8ec8b90ad9e7136c485",
+    "reviewer": "site-review-qEI3fn_IVq3_zwVM-uoWswllDdfy1RGEYSol7Pe8Aqk",
+    "source_sha256": "700c5be788e6f877b19bbd92493f5cb36dd151cd464a15d6573a3d96dd6bbe0c",
+    "target_digest": "27300fe6a883752d3877c78c2aeeea5ed4a621ea8af0537dcbd77761f7226587"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik Ravn Klausen"
+    ],
+    "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet, applied to Theorem Four dot Three in Section Four, subsection One, page six.",
+    "path": "README.md",
+    "prior_credit": "Frederik Ravn Klausen proved the rank-one case in Theorem Four dot Three and asked about removing rank one in the fifth item of Further questions in the third arXiv version. The fixed Trureturing result proves bounded realization and spectral membership of zero for the finite-range translation-invariant model.",
+    "revision": "47350e105c7916e9cd39e8ec8b90ad9e7136c485",
+    "sha256": "700c5be788e6f877b19bbd92493f5cb36dd151cd464a15d6573a3d96dd6bbe0c"
+  },
+  "source_digest": "700c5be788e6f877b19bbd92493f5cb36dd151cd464a15d6573a3d96dd6bbe0c",
+  "sources": {
+    "README.md": {
+      "sha256": "700c5be788e6f877b19bbd92493f5cb36dd151cd464a15d6573a3d96dd6bbe0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ENNReal\n\ndef wishpool_target_prop : Prop :=\n  let E := lp (fun _ : ℤ × ℤ => ℂ) (2 : ENNReal)\n  let entry (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ)\n      (ρ : (ℤ × ℤ) → ℂ) (x y : ℤ) : ℂ :=\n    -Complex.I * ((∑' z : ℤ, h x z * ρ (z, y)) -\n      (∑' z : ℤ, ρ (x, z) * h z y)) +\n    (g : ℂ) * (∑' k : ℤ,\n      ((∑' u : ℤ, ∑' v : ℤ, ℓ k x u * ρ (u, v) * star (ℓ k y v)) -\n      (1 / 2 : ℂ) * (∑' z : ℤ,\n        (∑' w : ℤ, star (ℓ k w x) * ℓ k w z) * ρ (z, y)) -\n      (1 / 2 : ℂ) * (∑' z : ℤ,\n        ρ (x, z) * (∑' w : ℤ, star (ℓ k w z) * ℓ k w y))))\n  ∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),\n    0 < g →\n    (∀ x y, h x y = star (h y x)) →\n    (∀ x y, (r : ℤ) < |x - y| → h x y = 0) →\n    (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0) →\n    (∀ x y, h (x + 1) (y + 1) = h x y) →\n    (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y) →\n    ∀ (t : E →L[ℂ] E),\n      (∀ (ρ : E) (x y : ℤ), t ρ (x, y) = entry g h ℓ (fun p => ρ p) x y) →\n      (0 : ℂ) ∈ spectrum ℂ t →\n      (∀ ε : ℝ, 0 < ε → ∃ z : ℂ, z ∈ spectrum ℂ t ∧ z ≠ 0 ∧ ‖z‖ < ε) ∨\n      ¬FiniteDimensional ℂ (LinearMap.ker t.toLinearMap)\n",
+    "state": "preparing",
+    "target_digest": "27300fe6a883752d3877c78c2aeeea5ed4a621ea8af0537dcbd77761f7226587"
+  },
+  "target_id": "proposition"
+}
