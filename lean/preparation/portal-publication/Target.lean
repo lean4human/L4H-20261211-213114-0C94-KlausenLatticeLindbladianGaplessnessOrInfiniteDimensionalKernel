@@ -9,11 +9,11 @@ def wishpool_target_prop : Prop :=
     -Complex.I * ((∑' z : ℤ, h x z * ρ (z, y)) -
       (∑' z : ℤ, ρ (x, z) * h z y)) +
     (g : ℂ) * (∑' k : ℤ,
-      (∑' u : ℤ, ∑' v : ℤ, ℓ k x u * ρ (u, v) * star (ℓ k y v)) -
+      ((∑' u : ℤ, ∑' v : ℤ, ℓ k x u * ρ (u, v) * star (ℓ k y v)) -
       (1 / 2 : ℂ) * (∑' z : ℤ,
         (∑' w : ℤ, star (ℓ k w x) * ℓ k w z) * ρ (z, y)) -
       (1 / 2 : ℂ) * (∑' z : ℤ,
-        ρ (x, z) * (∑' w : ℤ, star (ℓ k w z) * ℓ k w y)))
+        ρ (x, z) * (∑' w : ℤ, star (ℓ k w z) * ℓ k w y))))
   ∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),
     0 < g →
     (∀ x y, h x y = star (h y x)) →

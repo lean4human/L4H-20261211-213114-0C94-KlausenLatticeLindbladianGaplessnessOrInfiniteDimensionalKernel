@@ -28,6 +28,22 @@ $$
 
 Here $[H,\rho]=H\rho-\rho H$ and $*$ denotes the adjoint. These support and translation conditions give a bounded generator on that space. The spectrum is taken in the complex algebra of bounded operators on $\operatorname{HS}(\mathcal H)$.
 
+## Source attribution
+
+Authors: Frederik Ravn Klausen
+
+Location: Section Six, subsection Two, Further questions, page fourteen, fifth bullet, applied to Theorem Four dot Three in Section Four, subsection One, page six.
+
+Frederik Ravn Klausen proved the rank-one case in Theorem Four dot Three and asked about removing rank one in the fifth item of Further questions in the third arXiv version. The fixed Trureturing result proves bounded realization and spectral membership of zero for the finite-range translation-invariant model.
+
+Previous manuscript commit: `0a6e2c84228861fe408a51761510c7cda1135b31`
+
+## 中文题面
+
+设 $\mathcal L$ 是复 Hilbert–Schmidt 空间 $\operatorname{HS}(\ell^2(\mathbb Z))$ 上任意一个有限程、平移不变的单粒子格点 Lindblad 生成元，模型如下。假设 $0\in\sigma_{\mathbb C}(\mathcal L)$。当跳跃算子的秩任意时，Klausen 无谱隙定理的析取结论是否仍成立？即 $\mathcal L$ 是否必在零点无谱隙，或其核作为复向量空间是无限维的？
+
+这里，零点无谱隙是指对每个 $\varepsilon>0$，都存在 $\lambda\in\sigma_{\mathbb C}(\mathcal L)$ 满足 $0<|\lambda|<\varepsilon$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
