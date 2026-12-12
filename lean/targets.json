@@ -31,11 +31,11 @@
         "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet, applied to Theorem Four dot Three in Section Four, subsection One, page six.",
         "path": "README.md",
         "prior_credit": "Frederik Ravn Klausen proved the rank-one case in Theorem Four dot Three and asked about removing rank one in the fifth item of Further questions in the third arXiv version. The fixed Trureturing result proves bounded realization and spectral membership of zero for the finite-range translation-invariant model.",
-        "revision": "0a6e2c84228861fe408a51761510c7cda1135b31",
-        "sha256": "d010398e54bf1f62c72221eee0505c916ed775896c8fa399f1f45ae8cd9c948f"
+        "revision": "47350e105c7916e9cd39e8ec8b90ad9e7136c485",
+        "sha256": "700c5be788e6f877b19bbd92493f5cb36dd151cd464a15d6573a3d96dd6bbe0c"
       },
       "state": "preparing",
-      "target_digest": "e76e18ee905803c70646034319e8239b367acca70cadb71ed167c3bea231df19"
+      "target_digest": "27300fe6a883752d3877c78c2aeeea5ed4a621ea8af0537dcbd77761f7226587"
     }
   }
 }
